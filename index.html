@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>School Leaders | AI Study Twin 2.0 (12 Units)</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #17233e;
+      background: #f5f7fd;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.5; }
+    header {
+      background: #fff;
+      border-bottom: 1px solid #dde3f0;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    main { max-width: 1000px; margin: auto; padding: 18px; min-height: 80vh; }
+    button, select, input, textarea { font: inherit; border-radius: 10px; padding: 10px 12px; }
+    button {
+      border: 0;
+      background: #e4e9fa;
+      color: #283b81;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s ease, background .15s ease;
+    }
+    button:hover:not(:disabled) { opacity: .92; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+      outline: 3px solid orange;
+      outline-offset: 2px;
+    }
+    button.primary { background: #3c50c7; color: #fff; }
+    button.green { background: #137b65; color: #fff; }
+    button.danger { background: #b91c1c; color: #fff; }
+    button.recording {
+      background: #dc2626;
+      color: #fff;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220,38,38,.45); }
+      50% { box-shadow: 0 0 0 6px rgba(220,38,38,0); }
+    }
+    .hero {
+      background: linear-gradient(120deg, #304bc3, #6950c2);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px;
+    }
+    .hero h1 { margin: 0 0 10px; }
+    .card {
+      background: #fff;
+      border: 1px solid #dbe3f0;
+      border-radius: 17px;
+      padding: 20px;
+      margin: 16px 0;
+    }
+    .row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 96px;
+      border: 1px solid #aebdd5;
+      margin: 10px 0;
+      resize: vertical;
+    }
+    input, select { border: 1px solid #aebdd5; max-width: 100%; }
+    label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .95rem; }
+    label.inline { flex-direction: row; align-items: center; font-weight: 400; gap: 8px; }
+    .chat {
+      background: #eef2fa;
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 440px;
+      overflow: auto;
+    }
+    .bubble {
+      padding: 12px;
+      border-radius: 13px;
+      margin: 9px 0;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      max-width: 88%;
+    }
+    .bot { background: #fff; border: 1px solid #dbe2f0; }
+    .user { background: #3c50c7; color: #fff; margin-left: auto; }
+    .note {
+      background: #fff6df;
+      padding: 13px;
+      border-radius: 10px;
+      color: #654609;
+      margin: 10px 0;
+    }
+    .feedback {
+      background: #eaf7f0;
+      padding: 15px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      margin: 10px 0;
+    }
+    .muted { color: #63728c; font-size: .92rem; }
+    .hidden { display: none; }
+    .badge {
+      display: inline-block;
+      background: #e8edff;
+      color: #3249a9;
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.timer { background: #fef3c7; color: #92400e; font-variant-numeric: tabular-nums; }
+    .transcript-box { margin-top: 10px; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-box {
+      background: #fff;
+      color: #17233e;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, .28);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid #dde3f0;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+    .modal-body {
+      padding: 16px 20px 20px;
+      overflow-y: auto;
+    }
+    .unit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    .unit-item {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #dbe3f0;
+      background: #f8faff;
+      color: #17233e;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .unit-item:hover { background: #eef2ff; border-color: #93a5e6; }
+    .unit-item.active {
+      background: #137b65;
+      color: #fff;
+      border-color: #137b65;
+    }
+    .unit-item small { font-weight: 400; opacity: .88; font-size: .84rem; }
+    .part-heading {
+      margin: 14px 0 8px;
+      font-size: .9rem;
+      color: #3249a9;
+      font-weight: 700;
+    }
+    .part-heading:first-child { margin-top: 0; }
+    .modal-backdrop.hidden { display: none; }
+    hr { border: 0; border-top: 1px solid #dde3f0; margin: 16px 0; }
+    footer { text-align: center; padding: 20px; color: #65728b; font-size: .9rem; }
+    @media (prefers-color-scheme: dark) {
+      :root { background: #101827; color: #e6eaf5; }
+      header, .card { background: #202c41; border-color: #40516c; }
+      .chat { background: #19253b; }
+      .bot { background: #283750; border-color: #40516c; }
+      input, textarea, select { background: #17243a; color: #fff; border-color: #4b5d7a; }
+      .note { background: #493a20; color: #fff1d1; }
+      .feedback { background: #1b4038; color: #d9ffef; }
+      .badge { background: #2c3e6b; color: #dbeafe; }
+      .badge.ok { background: #14532d; color: #dcfce7; }
+      .badge.timer { background: #78350f; color: #fef3c7; }
+      .modal-box { background: #202c41; color: #e6eaf5; }
+      .modal-head { border-bottom-color: #40516c; }
+      .unit-item { background: #19253b; color: #e6eaf5; border-color: #40516c; }
+      .unit-item:hover { background: #283750; border-color: #6b84b5; }
+      .unit-item.active { background: #137b65; color: #fff; border-color: #137b65; }
+      .part-heading { color: #93c5fd; }
+      hr { border-top-color: #40516c; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>🎓 AI Study Twin · School Leaders <span class="badge">12 Units · Full Edition</span></strong>
+    <nav class="row">
+      <button data-view="home">Trang chủ</button>
+      <button data-view="learn">📘 Học 60 phút</button>
+      <button data-view="companion">🎙️ AI Companion</button>
+      <button data-view="history">Lịch sử</button>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <footer>Thử nghiệm phục vụ lãnh đạo trường phổ thông · Nội dung cần được rà soát trước khi triển khai chính thức.</footer>
+  <script src="data.bundle.js"></script>
+  <script src="app.min.js"></script>
+</body>
+</html>
